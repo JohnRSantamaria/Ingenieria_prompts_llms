@@ -1,0 +1,125 @@
+html { scroll-behavior: auto; }
+
+body {
+  margin: 0;
+  opacity: 0;
+  transition: opacity .15s ease;
+}
+
+body.is-ready { opacity: 1; }
+
+.capitulo {
+  margin: 0 auto;
+  border-bottom: 1px solid rgba(0,0,0,.08);
+}
+
+img { max-width: 100%; height: auto; }
+
+/* ===== AJUSTE CONTENT SECTION ===== */
+
+._contentSection_1ck4z_96 {
+  padding: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  ._contentSection_1ck4z_96 {
+    padding: 2.5rem;
+  }
+}
+
+/* ===== LOADER ===== */
+#loader {
+  position: fixed;
+  inset: 0;
+  background: #f4f6f8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 999999;
+  font-family: system-ui, sans-serif;
+}
+.spinner {
+  width: 64px;
+  height: 64px;
+  border: 6px solid rgba(0,0,0,.15);
+  border-top: 6px solid #2563eb;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+  box-shadow: 0 4px 14px rgba(0,0,0,.15);
+}
+.loader-text {
+  margin-top: 14px;
+  font-size: 16px;
+  color: #333;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== READER UI ===== */
+.reader-ui{
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 1000000;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.reader-btn{
+  border: none;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(0,0,0,.55);
+  color: white;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  font-size: 16px;
+  line-height: 1;
+}
+.reader-btn:hover{ background: rgba(0,0,0,.75); }
+
+.reader-toc{
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(360px, 92vw);
+  height: 100vh;
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(10px);
+  z-index: 1000001;
+  border-left: 1px solid rgba(0,0,0,.12);
+  display: flex;
+  flex-direction: column;
+}
+
+.reader-toc.hidden{ display: none; }
+
+.toc-header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px;
+  border-bottom: 1px solid rgba(0,0,0,.12);
+}
+.toc-title{ font-weight: 700; font-family: system-ui, sans-serif; }
+
+.toc-list{
+  overflow: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toc-item{
+  text-align: left;
+  border: 1px solid rgba(0,0,0,.12);
+  background: white;
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-family: system-ui, sans-serif;
+}
+.toc-item:hover{ background: rgba(0,0,0,.04); }
